@@ -1,9 +1,8 @@
 # effective.nvim
 
-See what each environment of your Helm chart really deploys.
+effective config
 
-The layers behind "prod" (platform values inside a packaged chart, your own files, a few `--set` flags)
-usually live in a pipeline. Write them down once per profile, then preview, switch and diff in Neovim.
+![demo](./docs/demo.gif)
 
 ## Install
 
@@ -21,8 +20,8 @@ Describe each environment as a YAML document in `effective.yml`:
 profile: dev
 type: helm
 chart: .
-values:                             # lowest precedence first
-  - chart:service/values/dev.yaml   # from inside a packaged dependency
+values: # lowest precedence first
+  - chart:service/values/dev.yaml # from inside a packaged dependency
   - values/dev.yaml
 ---
 profile: prod
